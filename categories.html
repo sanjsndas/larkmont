@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categories · Larkmont Dough Atelier</title>
+  <!-- premium typography: ABC Ginto & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Ginto+North&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (same as journal) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f9f5ee;
+      color: #1e1b17;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    :root {
+      --clay: #c47a5a;
+      --flour: #f2e3d5;
+      --dough: #e7d4c0;
+      --charcoal: #2b2520;
+      --warm-white: #fcf8f2;
+      --gold: #b8926b;
+      --sage: #a7b8a3;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ----- navigation (floating pill) ----- */
+    .nav-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 248, 242, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 0.6rem 1.8rem;
+      border-radius: 80px;
+      border: 1px solid rgba(196, 122, 90, 0.25);
+      box-shadow: 0 12px 28px -8px rgba(43, 37, 32, 0.08);
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Ginto North', 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .logo span { color: var(--clay); font-weight: 300; }
+    .logo-icon {
+      display: inline-block;
+      width: 32px; height: 32px;
+      background: radial-gradient(circle at 30% 30%, #e7d4c0, #c47a5a);
+      border-radius: 40% 60% 40% 60% / 50% 40% 60% 50%;
+      margin-right: 6px;
+      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.05);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--charcoal);
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a { transition: color 0.2s; border-bottom: 2px solid transparent; padding-bottom: 4px; }
+    .nav-links a:hover { color: var(--clay); border-bottom-color: var(--clay); }
+    .nav-cta {
+      background: var(--charcoal);
+      color: var(--warm-white);
+      padding: 0.5rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      border: none;
+    }
+    .nav-cta:hover { background: var(--clay); color: #fff; }
+
+    /* ----- categories hero ----- */
+    .categories-hero {
+      background: var(--warm-white);
+      border-radius: 60px 20px 60px 20px;
+      padding: 2.8rem 3.2rem;
+      margin-bottom: 3.5rem;
+      box-shadow: 0 20px 40px -16px rgba(43, 37, 32, 0.10);
+      border: 1px solid rgba(196,122,90,0.08);
+    }
+    .categories-hero h1 {
+      font-family: 'Ginto North', sans-serif;
+      font-size: 3rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+      margin-bottom: 0.75rem;
+    }
+    .categories-hero h1 i { font-style: normal; color: var(--clay); }
+    .categories-hero .sub {
+      font-size: 1.1rem;
+      opacity: 0.7;
+      border-left: 4px solid var(--clay);
+      padding-left: 1.4rem;
+      max-width: 70%;
+    }
+
+    /* categories grid — artisan cards */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .category-card {
+      background: #fffcf7;
+      border-radius: 40px 12px 40px 12px;
+      padding: 2rem 1.5rem 1.8rem;
+      border: 1px solid #ede3d8;
+      box-shadow: 0 6px 14px rgba(43,37,32,0.02);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -10px rgba(43,37,32,0.08);
+      border-color: var(--dough);
+    }
+    .category-card .icon {
+      font-size: 2.6rem;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      background: var(--flour);
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 60px 12px 60px 12px;
+      align-self: flex-start;
+      border: 1px solid rgba(196,122,90,0.08);
+    }
+    .category-card h3 {
+      font-family: 'Ginto North', sans-serif;
+      font-weight: 500;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+      margin: 0.5rem 0 0.3rem;
+    }
+    .category-card p {
+      opacity: 0.7;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+    .category-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--clay);
+      border-top: 1px solid var(--flour);
+      padding-top: 0.8rem;
+      margin-top: 0.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .category-tag span {
+      background: var(--flour);
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.7rem;
+      color: var(--charcoal);
+    }
+
+    /* footer (same as journal) */
+    .footer-atelier {
+      margin-top: 4rem;
+      padding: 3rem 0 1.5rem;
+      border-top: 2px solid rgba(196,122,90,0.2);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+    .footer-atelier .brand-foot { font-family: 'Ginto North', sans-serif; font-size: 1.5rem; }
+    .footer-atelier .brand-foot span { color: var(--clay); }
+    .footer-atelier .col h5 { font-weight: 600; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.7rem; color: var(--clay); }
+    .footer-atelier .col a { display: block; margin-bottom: 0.5rem; opacity: 0.7; transition: 0.2s; }
+    .footer-atelier .col a:hover { opacity: 1; color: var(--clay); }
+    .footer-bottom { text-align: center; padding-top: 2.5rem; opacity: 0.4; font-size: 0.8rem; border-top: 1px solid rgba(43,37,32,0.06); margin-top: 2rem; }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .categories-hero { padding: 2rem; }
+      .categories-hero .sub { max-width: 100%; }
+      .footer-atelier { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: 1rem; }
+    }
+    @media (max-width: 600px) {
+      .nav-pill { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+      .footer-atelier { grid-template-columns: 1fr; }
+      .categories-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (floating pill) -->
+  <nav class="nav-pill">
+    <div class="logo">
+      <span class="logo-icon"></span> Larkmont<span>Dough</span>
+    </div>
+    <ul class="nav-links" style="list-style:none; display:flex; gap:2.2rem; flex-wrap:wrap;">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+      <li><a href="categories.html" style="border-bottom-color:var(--clay); color:var(--clay);">CATEGORIES</a></li>
+      <li><a href="disclamier.html">DISCLAMIER</a></li>
+    </ul>
+  </nav>
+
+  <!-- categories hero -->
+  <section class="categories-hero">
+    <h1>dough <i>categories</i></h1>
+    <div class="sub">explore our artisan library · from sourdough to sweet</div>
+  </section>
+
+  <!-- categories grid (handcrafted cards) -->
+  <div class="categories-grid">
+    <!-- card 1 -->
+    <div class="category-card">
+      <div class="icon">🥖</div>
+      <h3>Sourdough</h3>
+      <p>Wild yeast, long fermentation, and crusty loaves. The heart of our atelier.</p>
+      <div class="category-tag"><span>8 articles</span> →</div>
+    </div>
+    <!-- card 2 -->
+    <div class="category-card">
+      <div class="icon">🍞</div>
+      <h3>Pan & Sandwich</h3>
+      <p>Soft milk bread, brioche, and everyday loaves for the modern table.</p>
+      <div class="category-tag"><span>6 articles</span> →</div>
+    </div>
+    <!-- card 3 -->
+    <div class="category-card">
+      <div class="icon">🥐</div>
+      <h3>Viennoiserie</h3>
+      <p>Croissants, pain au chocolat, and laminated dreams.</p>
+      <div class="category-tag"><span>4 articles</span> →</div>
+    </div>
+    <!-- card 4 -->
+    <div class="category-card">
+      <div class="icon">🍪</div>
+      <h3>Cookies & Sweets</h3>
+      <p>Chocolate chip, sablés, and rustic tea biscuits.</p>
+      <div class="category-tag"><span>7 articles</span> →</div>
+    </div>
+    <!-- card 5 -->
+    <div class="category-card">
+      <div class="icon">🌾</div>
+      <h3>Ancient Grains</h3>
+      <p>Spelt, rye, einkorn — heritage flours for depth and character.</p>
+      <div class="category-tag"><span>5 articles</span> →</div>
+    </div>
+    <!-- card 6 -->
+    <div class="category-card">
+      <div class="icon">🍕</div>
+      <h3>Flatbreads</h3>
+      <p>Focaccia, pita, tortillas — simple, versatile, and soulful.</p>
+      <div class="category-tag"><span>3 articles</span> →</div>
+    </div>
+    <!-- card 7 -->
+    <div class="category-card">
+      <div class="icon">🧑‍🍳</div>
+      <h3>Techniques</h3>
+      <p>Kneading, folding, scoring — the craft behind the crumb.</p>
+      <div class="category-tag"><span>9 articles</span> →</div>
+    </div>
+    <!-- card 8 -->
+    <div class="category-card">
+      <div class="icon">🍂</div>
+      <h3>Seasonal Bakes</h3>
+      <p>Harvest loaves, holiday stollen, and celebration breads.</p>
+      <div class="category-tag"><span>4 articles</span> →</div>
+    </div>
+  </div>
+
+  <!-- footer (handcrafted, same as homepage) -->
+  <footer class="footer-atelier">
+    <div class="brand-foot">Larkmont<span>Dough</span> <span style="font-size:0.9rem; font-family:'Inter'; display:block; opacity:0.5; font-weight:300;">atelier · est. 2023</span></div>
+    <div class="col"><h5>journal</h5><a href="#">latest</a><a href="#">archive</a><a href="#">authors</a><a href="#">topics</a></div>
+    <div class="col"><h5>info</h5><a href="#">about</a><a href="#">editorial policy</a><a href="#">contact</a><a href="#">privacy</a></div>
+    <div class="col"><h5>legal</h5><a href="#">terms</a><a href="#">cookies</a><a href="#">disclaimer</a><a href="#">sitemap</a></div>
+  </footer>
+  <div class="footer-bottom">© 2026 Larkmont Dough Atelier · all content is artisan · crafted with flour and code</div>
+
+</div>
+</body>
+</html>

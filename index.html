@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Larkmont Dough Atelier · artisan baking journal</title>
+  <!-- premium typography: ABC Ginto & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Ginto+North&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f9f5ee;
+      color: #1e1b17;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+    }
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    /* ----- brand identity: Larkmont Dough Atelier ----- */
+    :root {
+      --clay: #c47a5a;
+      --flour: #f2e3d5;
+      --dough: #e7d4c0;
+      --charcoal: #2b2520;
+      --warm-white: #fcf8f2;
+      --gold: #b8926b;
+      --sage: #a7b8a3;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    /* ----- navigation (unique floating pill) ----- */
+    .nav-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 248, 242, 0.75);
+      backdrop-filter: blur(12px);
+      padding: 0.6rem 1.8rem;
+      border-radius: 80px;
+      border: 1px solid rgba(196, 122, 90, 0.25);
+      box-shadow: 0 12px 28px -8px rgba(43, 37, 32, 0.08);
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-family: 'Ginto North', 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .logo span { color: var(--clay); font-weight: 300; }
+    .logo-icon {
+      display: inline-block;
+      width: 32px; height: 32px;
+      background: radial-gradient(circle at 30% 30%, #e7d4c0, #c47a5a);
+      border-radius: 40% 60% 40% 60% / 50% 40% 60% 50%;
+      margin-right: 6px;
+      box-shadow: inset 0 -2px 4px rgba(0,0,0,0.05);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--charcoal);
+    }
+    .nav-links a { transition: color 0.2s; border-bottom: 2px solid transparent; padding-bottom: 4px; }
+    .nav-links a:hover { color: var(--clay); border-bottom-color: var(--clay); }
+    .nav-cta {
+      background: var(--charcoal);
+      color: var(--warm-white);
+      padding: 0.5rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      border: none;
+    }
+    .nav-cta:hover { background: var(--clay); color: #fff; }
+    /* ----- homepage architecture: "atelier spread" ----- */
+    /* section 1: editorial column + floating card */
+    .atelier-spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.8rem;
+      margin-bottom: 4.5rem;
+      background: var(--warm-white);
+      border-radius: 48px 48px 48px 48px;
+      padding: 2.8rem 3.2rem;
+      box-shadow: 0 20px 40px -16px rgba(43, 37, 32, 0.12);
+    }
+    .spread-text h1 {
+      font-family: 'Ginto North', 'Inter', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--charcoal);
+      margin-bottom: 1.2rem;
+    }
+    .spread-text h1 i { font-style: normal; color: var(--clay); }
+    .spread-text p {
+      font-size: 1.1rem;
+      color: #3f3832;
+      max-width: 85%;
+      margin-bottom: 2rem;
+    }
+    .spread-card {
+      background: var(--flour);
+      border-radius: 40px 8px 40px 8px;
+      padding: 2.2rem 2rem;
+      box-shadow: 8px 12px 24px -8px rgba(43, 37, 32, 0.08);
+      border: 1px solid rgba(255,255,240,0.6);
+    }
+    .spread-card .badge {
+      display: inline-block;
+      background: var(--clay);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      letter-spacing: 0.04em;
+      margin-bottom: 1rem;
+    }
+    .spread-card h3 { font-size: 1.6rem; font-weight: 600; margin-bottom: 0.8rem; }
+    .spread-card p { color: #2b2520; opacity: 0.8; }
+    .spread-card .author { margin-top: 1.2rem; font-size: 0.9rem; font-weight: 500; }
+    /* section 2: knowledge hub (grid with different cards) */
+    .knowledge-hub {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .hub-main {
+      background: #f2e3d5;
+      border-radius: 60px 20px 60px 20px;
+      padding: 2.2rem 2.5rem;
+      box-shadow: 0 12px 28px -10px rgba(43,37,32,0.06);
+    }
+    .hub-main h2 {
+      font-family: 'Ginto North', sans-serif;
+      font-weight: 500;
+      font-size: 2rem;
+      letter-spacing: -0.01em;
+      border-left: 6px solid var(--clay);
+      padding-left: 1rem;
+      margin-bottom: 2rem;
+    }
+    .hub-article {
+      display: flex;
+      gap: 1.8rem;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.8rem;
+      border-bottom: 1px dashed rgba(43,37,32,0.1);
+    }
+    .hub-article:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+    .hub-article .num {
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--clay);
+      line-height: 1;
+      min-width: 50px;
+    }
+    .hub-article h4 { font-weight: 600; font-size: 1.2rem; margin-bottom: 0.2rem; }
+    .hub-article p { font-size: 0.95rem; opacity: 0.8; }
+    .hub-side {
+      background: #fffcf7;
+      border-radius: 30px 60px 30px 60px;
+      padding: 2rem 1.8rem;
+      box-shadow: 0 8px 20px rgba(43,37,32,0.04);
+      border: 1px solid #ede3d8;
+    }
+    .hub-side .tip {
+      background: var(--sage);
+      color: #1e1b17;
+      padding: 0.8rem 1.2rem;
+      border-radius: 40px 8px 40px 8px;
+      font-weight: 500;
+      margin-bottom: 1.8rem;
+      font-size: 0.9rem;
+    }
+    .hub-side ul { list-style: none; }
+    .hub-side li {
+      padding: 0.8rem 0;
+      border-bottom: 1px solid #ede3d8;
+      font-weight: 400;
+      display: flex;
+      gap: 0.8rem;
+      align-items: baseline;
+    }
+    .hub-side li::before { content: "◆"; color: var(--clay); font-size: 0.7rem; }
+    /* section 3: timeline layout (unique) */
+    .timeline-feed {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2.2rem;
+      margin-bottom: 4rem;
+    }
+    .timeline-item {
+      background: #fffaf5;
+      border-radius: 100px 12px 100px 12px;
+      padding: 1.8rem 1.8rem 2.2rem;
+      transition: 0.25s ease;
+      box-shadow: 0 6px 14px rgba(43,37,32,0.02);
+      border: 1px solid #f1e4d8;
+    }
+    .timeline-item:hover { transform: translateY(-6px); box-shadow: 0 20px 28px -12px rgba(43,37,32,0.08); }
+    .timeline-item .date {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--clay);
+      font-weight: 600;
+    }
+    .timeline-item h3 { font-size: 1.4rem; margin: 0.6rem 0 0.5rem; font-weight: 600; }
+    .timeline-item .excerpt { font-size: 0.95rem; opacity: 0.8; }
+    .timeline-item .meta { display: flex; gap: 1.2rem; margin-top: 1.2rem; font-size: 0.8rem; }
+    /* section 4: split screen (storytelling) */
+    .split-story {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      background: var(--charcoal);
+      border-radius: 80px 20px 80px 20px;
+      padding: 2.8rem 3.5rem;
+      margin-bottom: 4rem;
+      color: #f2e3d5;
+    }
+    .split-story h2 {
+      font-family: 'Ginto North', sans-serif;
+      font-weight: 400;
+      font-size: 2.6rem;
+      line-height: 1.2;
+      color: var(--warm-white);
+    }
+    .split-story h2 span { color: var(--gold); }
+    .split-story p { opacity: 0.75; margin-top: 0.8rem; max-width: 80%; }
+    .split-story .stat {
+      background: rgba(255,248,242,0.06);
+      border-radius: 60px 12px 60px 12px;
+      padding: 1.6rem 1.8rem;
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(255,248,242,0.08);
+    }
+    .split-story .stat strong { font-size: 2.2rem; font-weight: 400; color: var(--gold); display: block; }
+    /* footer (unique) */
+    .footer-atelier {
+      margin-top: 4rem;
+      padding: 3rem 0 1.5rem;
+      border-top: 2px solid rgba(196,122,90,0.2);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      font-size: 0.9rem;
+    }
+    .footer-atelier .brand-foot { font-family: 'Ginto North', sans-serif; font-size: 1.5rem; }
+    .footer-atelier .brand-foot span { color: var(--clay); }
+    .footer-atelier .col h5 { font-weight: 600; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.7rem; color: var(--clay); }
+    .footer-atelier .col a { display: block; margin-bottom: 0.5rem; opacity: 0.7; transition: 0.2s; }
+    .footer-atelier .col a:hover { opacity: 1; color: var(--clay); }
+    .footer-bottom { text-align: center; padding-top: 2.5rem; opacity: 0.4; font-size: 0.8rem; border-top: 1px solid rgba(43,37,32,0.06); margin-top: 2rem; }
+    /* responsive */
+    @media (max-width: 900px) {
+      .atelier-spread { grid-template-columns: 1fr; padding: 2rem; }
+      .knowledge-hub { grid-template-columns: 1fr; }
+      .timeline-feed { grid-template-columns: 1fr; }
+      .split-story { grid-template-columns: 1fr; padding: 2rem; }
+      .footer-atelier { grid-template-columns: 1fr 1fr; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+    }
+    @media (max-width: 600px) {
+      .nav-pill { flex-direction: column; align-items: stretch; gap: 0.8rem; }
+      .footer-atelier { grid-template-columns: 1fr; }
+    }
+    /* extra unique touches */
+    .border-clay { border-color: var(--clay); }
+    .shadow-flour { box-shadow: 12px 12px 0 -2px var(--flour); }
+    .rotate-1 { transform: rotate(-0.5deg); }
+    .rotate-2 { transform: rotate(0.8deg); }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- navigation (floating pill) -->
+  <nav class="nav-pill">
+    <div class="logo">
+      <span class="logo-icon"></span> Larkmont<span>Dough</span>
+    </div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+					 <li><a href="categories.html">CATEGORIES</a></li>
+					<li><a href="disclamier.html">DISCLAMIER</a></li>
+  </nav>
+
+  <!-- homepage: atelier spread (hero + card) -->
+  <section class="atelier-spread">
+    <div class="spread-text">
+      <h1>the <i>ferment</i> of craft ·<br> bread as <i>culture</i></h1>
+      <p>Exploring the deep science and slow artistry of naturally leavened dough. A journal for bakers who chase nuance.</p>
+      <div style="display: flex; gap: 1.2rem; margin-top: 1.8rem;">
+        <span style="background: #e7d4c0; padding: 0.3rem 1.2rem; border-radius: 40px; font-size:0.8rem;">#sourdough</span>
+        <span style="background: #e7d4c0; padding: 0.3rem 1.2rem; border-radius: 40px; font-size:0.8rem;">#hydration</span>
+        <span style="background: #e7d4c0; padding: 0.3rem 1.2rem; border-radius: 40px; font-size:0.8rem;">#laminating</span>
+      </div>
+    </div>
+    <div class="spread-card">
+      <div class="badge">featured · long read</div>
+      <h3>the hydration equation: flour, water, and the alchemy of gluten</h3>
+      <p>How varying hydration transforms crumb structure, oven spring, and flavour depth. A technical deep dive with practical tables.</p>
+      <div class="author">by Margo Helms · 12 min read</div>
+      <div style="margin-top: 1.5rem; background: white; border-radius: 100px; padding: 0.8rem 1.2rem; color: var(--charcoal); font-weight: 500; border:1px solid #e7d4c0;">→ read the full guide</div>
+    </div>
+  </section>
+
+  <!-- knowledge hub (grid) -->
+  <section class="knowledge-hub">
+    <div class="hub-main">
+      <h2>⎔ milling & fermentation</h2>
+      <div class="hub-article">
+        <span class="num">01</span>
+        <div><h4>whole grain extraction rates</h4><p>Why fine milling changes absorption and enzyme activity. A comparison of roller vs. stone.</p></div>
+      </div>
+      <div class="hub-article">
+        <span class="num">02</span>
+        <div><h4>levain build: three-stage vs. one-stage</h4><p>Flavour profiles, acidity, and timing. Which method suits your schedule?</p></div>
+      </div>
+      <div class="hub-article">
+        <span class="num">03</span>
+        <div><h4>autolyse: the hidden rest</h4><p>Extending autolyse to 4 hours – effects on extensibility and crust colour.</p></div>
+      </div>
+    </div>
+    <div class="hub-side">
+      <div class="tip">⏳ baker’s tip: dough temperature</div>
+      <ul>
+        <li>Desired dough temp (DDT) = 24–26°C</li>
+        <li>Water temperature adjustment formula</li>
+        <li>Use a thermapen for accuracy</li>
+        <li>Ambient vs. flour temperature</li>
+      </ul>
+      <div style="background: #f2e3d5; border-radius: 20px 4px 20px 4px; padding: 1rem; margin-top: 1.8rem; font-size:0.9rem;">
+        <strong>mistake:</strong> over‑fermenting leads to weak gluten. Monitor pH.
+      </div>
+    </div>
+  </section>
+
+  <!-- timeline layout (cards) -->
+  <section class="timeline-feed">
+    <div class="timeline-item">
+      <div class="date">july 12, 2026</div>
+      <h3>scoring patterns & oven bloom</h3>
+      <div class="excerpt">How the angle of your lame affects ear formation. A visual guide to tension release.</div>
+      <div class="meta"><span>📖 8 min</span> <span>✦ advanced</span></div>
+    </div>
+    <div class="timeline-item" style="background: #fcf8f2;">
+      <div class="date">july 9, 2026</div>
+      <h3>preferments: poolish vs. biga</h3>
+      <div class="excerpt">Flavour and texture differences, plus a side‑by‑side fermentation timeline.</div>
+      <div class="meta"><span>📖 11 min</span> <span>✦ intermediate</span></div>
+    </div>
+    <div class="timeline-item" style="background: #f2e3d5;">
+      <div class="date">july 4, 2026</div>
+      <h3>steam injection in home ovens</h3>
+      <div class="excerpt">Lava rocks, cast iron, and Dutch ovens – the science of crust crispness.</div>
+      <div class="meta"><span>📖 6 min</span> <span>✦ pro</span></div>
+    </div>
+  </section>
+
+  <!-- split story + stat -->
+  <section class="split-story">
+    <div>
+      <h2>the <span>Larkmont</span> method ·<br> slow bread, deep flavour</h2>
+      <p>We believe in long fermentation, high extraction flours, and the quiet intelligence of wild yeast. Every loaf tells a story of place.</p>
+      <div style="display: flex; gap: 2rem; margin-top: 2rem;">
+        <div><strong style="color: #b8926b; font-size:1.8rem;">87%</strong><br>hydration ceiling</div>
+        <div><strong style="color: #b8926b; font-size:1.8rem;">48h</strong><br>cold retard</div>
+      </div>
+    </div>
+    <div class="stat">
+      <strong>+32%</strong> <span style="opacity:0.8;">increase in flavour complexity when using fresh‑milled flour</span>
+      <div style="margin-top: 1.2rem; background: rgba(255,248,242,0.1); border-radius: 40px; padding: 0.4rem 1rem; display: inline-block;">based on 2025 trial</div>
+    </div>
+  </section>
+
+  <!-- extra: FAQ & resources (inline) -->
+  <div style="display: flex; flex-wrap: wrap; gap: 2.5rem; margin-bottom: 3rem; background: #fcf8f2; padding: 2rem 2.5rem; border-radius: 100px 12px 100px 12px;">
+    <div style="flex:1;"><h4 style="font-weight:600; font-size:1.1rem;">❓ frequent questions</h4>
+      <p style="font-size:0.9rem; opacity:0.7;">How to maintain starter at 70°F? · Why is my crust pale? · Can I use whole rye?</p>
+    </div>
+    <div style="flex:1;"><h4 style="font-weight:600; font-size:1.1rem;">📚 resources</h4>
+      <p style="font-size:0.9rem; opacity:0.7;">Milling guide · Hydration calculator · Starter schedule · Glossary</p>
+    </div>
+  </div>
+
+  <!-- footer (handcrafted) -->
+  <footer class="footer-atelier">
+    <div class="brand-foot">Larkmont<span>Dough</span> <span style="font-size:0.9rem; font-family:'Inter'; display:block; opacity:0.5; font-weight:300;">atelier · est. 2023</span></div>
+    <div class="col"><h5>journal</h5><a href="#">latest</a><a href="#">archive</a><a href="#">authors</a><a href="#">topics</a></div>
+    <div class="col"><h5>info</h5><a href="#">about</a><a href="#">editorial policy</a><a href="#">contact</a><a href="#">privacy</a></div>
+    <div class="col"><h5>legal</h5><a href="#">terms</a><a href="#">cookies</a><a href="#">disclaimer</a><a href="#">sitemap</a></div>
+  </footer>
+  <div class="footer-bottom">© 2026 Larkmont Dough Atelier · all content is artisan · crafted with flour and code</div>
+
+  <!-- hidden pages: all linked in footer / nav (already covered) -->
+</div>
+</body>
+</html>
